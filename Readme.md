@@ -9,7 +9,31 @@ Herramienta de consola que extrae datos estructurados de facturas electrónicas 
 ### .NET
 - .NET 10 SDK
 
-### Tesseract OCR (solo para escaneados sin QR legible)
+### Visual C++ Redistributable x64
+
+`Docnet.Core`, `SkiaSharp` y `Tesseract` incluyen DLLs nativas compiladas con MSVC. En máquinas sin Visual Studio o en servidores limpios puede que no estén instaladas, lo que produce errores como `DllNotFoundException` al iniciar.
+
+Descargá e instalá si eso ocurre:  
+https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+### Paquetes NuGet (se restauran automáticamente)
+
+Las siguientes librerías se instalan solas al hacer `dotnet restore` o `dotnet run`; no requieren instalación manual en el sistema:
+
+| Paquete | Uso |
+|---|---|
+| `PdfPig` | Extracción de imágenes y texto de PDFs digitales |
+| `Docnet.Core` | Rasterización de páginas PDF a imagen |
+| `ZXing.Net` | Lectura de códigos QR |
+| `ZXing.Net.Bindings.SkiaSharp` | Integración de ZXing con SkiaSharp para decodificar QR desde imágenes |
+| `ZXing.Net.Bindings.ImageSharp` | Integración de ZXing con ImageSharp para decodificar QR desde imágenes |
+| `SkiaSharp` | Procesamiento de imágenes |
+| `Tesseract` | Motor OCR (binarios incluidos en el paquete) |
+
+### Tesseract OCR — modelo de idioma (solo para escaneados sin QR legible)
+
+El motor OCR viene incluido en el paquete NuGet. Solo hace falta bajar el modelo de español:
+
 1. Descargá el modelo de idioma español:  
    https://github.com/tesseract-ocr/tessdata/raw/main/spa.traineddata
 2. Creá la carpeta `tessdata\` en el mismo directorio que el ejecutable.
